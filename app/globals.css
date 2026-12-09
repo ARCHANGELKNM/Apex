@@ -19,6 +19,30 @@
     min-height: 100vh;
     overflow-x: hidden;
     letter-spacing: -0.01em;
+    /* Prevent iOS Safari from zooming on input focus */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe area support for notch / home-indicator devices */
+  .safe-area-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+  .safe-area-top {
+    padding-top: max(env(safe-area-inset-top), 0.5rem);
+  }
+
+  /* Ensure inputs don't trigger zoom on mobile */
+  input, textarea, select {
+    font-size: 16px;
+  }
+
+  /* Larger, more comfortable touch targets on mobile */
+  @media (max-width: 767px) {
+    button, [role="button"] {
+      min-height: 48px;
+      min-width: 48px;
+    }
   }
 
   .adsbygoogle,

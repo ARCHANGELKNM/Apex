@@ -1,16 +1,18 @@
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
-import { User, Flame, ArrowUpRight, BookOpen, Trophy, Sparkles } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import { User, Flame, ArrowUpRight, BookOpen, Trophy, Sparkles } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import ProgressGraph from '@/components/dashboard/ProgressGraph';
+import ProgressGraph from "@/components/dashboard/ProgressGraph";
 import Graph from "@/components/dashboard/Graph";
 import AdUnit from "@/components/ads/AdUnit";
+import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 
-export default function userDashboard() {
+export default async function userDashboard() {
+  const { getUser } = getKindeServerSession();
+  const user = await getUser();
+
   return (
     <div className="space-y-3 sm:space-y-5 animate-in fade-in duration-200">
       {/* Welcome Banner Row */}
@@ -32,7 +34,7 @@ export default function userDashboard() {
             <User className="w-12 h-12 text-[#171411] stroke-[2.5]" />
           </div>
           <h3 className="text-2xl font-black uppercase tracking-tight">
-            Grade 11
+            {user?.given_name || "Student"}
           </h3>
         </Card>
 
@@ -47,8 +49,8 @@ export default function userDashboard() {
               variant="brutal"
               className="bg-gradient-to-br from-[#1a1b1f] to-[#2a2b31] text-[#f5f0e9] border border-[rgba(255,255,255,0.05)] p-4 h-full min-h-44 shadow-[0_18px_35px_rgba(17,17,17,0.18)] flex flex-col justify-between hover:-translate-y-0.5 transition-all cursor-pointer group rounded-2xl"
             >
-              <div className="border-2 border-black bg-white p-2 w-fit shadow-[2px_2px_0px_0px_#000]">
-                <BookOpen className="w-6 h-6 text-black stroke-[2.5]" />
+              <div className="bg-transparent p-2 w-fit">
+                <BookOpen className="w-6 h-6 text-white" />
               </div>
               <span className="flex items-center justify-between text-2xl sm:text-3xl font-black uppercase tracking-tight mt-4">
                 Launch Workspace{" "}
@@ -59,18 +61,12 @@ export default function userDashboard() {
 
           <Graph className={"w-full h-full "} />
 
-          {/* Inspirational Text Box Component */}
-          <div className="sm:col-span-3 border-4 border-black bg-white p-4 flex items-start gap-3 shadow-[6px_6px_0px_0px_#000] font-mono text-sm">
-            <Badge
-              variant="black"
-              className="text-white text-[10px] font-bold shrink-0"
-            >
-              QUOTE
-            </Badge>
-            <p className="text-black font-bold uppercase">
-              "The roots of education are bitter, but the fruit is sweet." —
-              Aristotle
-            </p>
+          {/* Ad Slot */}
+          <div className="sm:col-span-3">
+            <AdUnit
+              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT}
+              className="border-4 border-black bg-white p-4 shadow-[6px_6px_0px_0px_#000]"
+            />
           </div>
         </div>
       </div>

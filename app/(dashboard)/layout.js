@@ -1,5 +1,4 @@
-
-import Sidebar from '@/components/nav-bar/Sidebar';
+import Sidebar from "@/components/nav-bar/Sidebar";
 import AppTutorial from "@/components/tutorial/AppTutorial";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import { redirect } from "next/navigation";

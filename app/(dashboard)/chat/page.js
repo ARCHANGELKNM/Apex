@@ -39,6 +39,13 @@ export default function RetroChatRoom() {
   const [isLandscapeMobile, setIsLandscapeMobile] = useState(false);
 
   const bottomRef = useRef(null);
+  const messagesRef = useRef(null);
+  const headerRef = useRef(null);
+  const inputRef = useRef(null);
+  const lastScrollYRef = useRef(0);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(56);
+  const [inputHeight, setInputHeight] = useState(100);
   const MAX_HISTORY_MESSAGES = 20;
 
   useEffect(() => {
@@ -84,6 +91,34 @@ export default function RetroChatRoom() {
 
     loadHistory();
   }, [chatId, subject]);
+
+  useEffect(() => {
+    if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight);
+    if (inputRef.current) setInputHeight(inputRef.current.offsetHeight);
+  }, [error, isLoading]);
+
+  useEffect(() => {
+    const container = messagesRef.current;
+    if (!container) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = container.scrollTop;
+          const isScrollingDown =
+            currentScrollY > lastScrollYRef.current && currentScrollY > 0;
+          setHeaderHidden(isScrollingDown);
+          lastScrollYRef.current = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    container.addEventListener("scroll", onScroll, { passive: true });
+    return () => container.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -321,7 +356,15 @@ export default function RetroChatRoom() {
       )}
 
       <div className="flex min-h-[calc(100dvh-4rem)] flex-col bg-[#F9F6EE]">
-        <div className="border-b-4 border-black px-3 py-2.5 bg-purple-300 flex items-center justify-between gap-3 shrink-0 sm:px-4 sm:py-3">
+        <div
+          ref={messagesRef}
+          className="flex-1 min-h-0 overflow-y-auto flex-col"
+          style={{ paddingTop: headerHeight, paddingBottom: inputHeight }}
+        >
+          <div
+            ref={headerRef}
+            className={`fixed top-0 left-0 right-0 z-20 border-b-4 border-black px-4 py-3 bg-purple-300 flex items-center justify-between gap-3 shrink-0 sm:px-4 sm:py-3 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
+          >
           <div className="flex items-center gap-3 min-w-0">
             <Link href="/userdashboard">
               <Button
@@ -348,8 +391,8 @@ export default function RetroChatRoom() {
           </Badge>
         </div>
 
-        <div className="flex-1 overflow-y-visible bg-transparent px-0 py-2 space-y-2 font-mono text-[13px] sm:text-sm md:overflow-y-auto md:bg-[#F1EFE6] md:px-4 md:py-4">
-          <div className="rounded-none border-4 border-black bg-white p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-1 sm:p-3 sm:mb-3">
+        <div className="flex-1 min-h-0 space-y-3 font-mono text-[13px] sm:text-sm px-3 py-3 md:bg-[#F1EFE6] md:px-4">
+          <div className="rounded-none border-4 border-black bg-white p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 sm:p-4 sm:mb-4">
             <div className="font-black uppercase text-[10px] tracking-[0.12em] text-slate-700 sm:text-[11px]">
               Next steps
             </div>
@@ -372,7 +415,7 @@ export default function RetroChatRoom() {
             .map((m) => (
               <div
                 key={m.id}
-                className={`flex items-start gap-1.5 w-full max-w-[98%] sm:max-w-[88%] ${m.role === "user" ? "ml-auto justify-end" : ""}`}
+                className={`flex items-start gap-1.5 w-full mx-3 max-w-[82%] sm:max-w-[88%] ${m.role === "user" ? "ml-auto justify-end" : ""}`}
               >
                 <div
                   className={`border-2 border-black p-2 h-fit shrink-0 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${
@@ -417,7 +460,7 @@ export default function RetroChatRoom() {
 
                 <div className="block md:hidden flex-1 min-w-0">
                   <div
-                    className={`border-0 border-black px-2 py-2 font-sans text-sm text-black rounded-none ${
+                    className={`border-0 border-black px-3 py-2.5 font-sans text-sm text-black rounded-none ${
                       m.role === "user" ? "bg-cyan-100 text-right" : "bg-white"
                     }`}
                   >
@@ -453,14 +496,16 @@ export default function RetroChatRoom() {
           )}
           <div ref={bottomRef} />
         </div>
+        </div>
 
         <form
+          ref={inputRef}
           onSubmit={handleSend}
-          className="border-t-4 border-black px-1.5 py-2 bg-white flex flex-col gap-2 shrink-0 sm:px-3 sm:py-3"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t-4 border-black px-3 py-2.5 bg-white flex flex-col gap-2 sm:px-4 sm:py-3 shadow-[0_-4px_0_-1px_rgba(0,0,0,0.08)] safe-area-bottom"
         >
           <div className="flex gap-2 w-full min-w-0">
             <input
-              className="flex-1 min-w-0 px-3 py-2 border-2 border-black font-mono text-sm bg-[#F9F6EE] font-bold focus:outline-none focus:bg-white h-11 placeholder:text-slate-400"
+              className="flex-1 min-w-0 px-4 py-2.5 border-2 border-black font-mono text-sm bg-[#F9F6EE] font-bold focus:outline-none focus:bg-white h-12 placeholder:text-slate-400"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type here..."

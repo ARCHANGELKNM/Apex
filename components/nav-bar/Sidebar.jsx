@@ -42,7 +42,7 @@ export default function Sidebar({ user }) {
 
   return (
     <>
-      <div className="md:hidden sticky top-0 w-screen h-18 bg-[#f8f2e8] border-b-[3px] border-black py-3 flex flex-row items-center justify-between z-60 box-border shadow-[0_6px_0_#00000012]">
+      <div className="md:hidden sticky top-0 w-screen h-18 bg-[#f8f2e8] border-b-[3px] border-black py-3 flex flex-row items-center justify-between z-60 box-border shadow-[0_6px_0_#00000012] px-4">
         <div className="bg-[linear-gradient(135deg,#f3e5c6_0%,#e5d4a7_100%)] px-3 py-1.5 font-black text-sm tracking-[0.24em] uppercase text-[#171411] select-none rounded-lg border-2 border-black shadow-[3px_3px_0_#000]">
           APEX
         </div>
@@ -73,7 +73,7 @@ export default function Sidebar({ user }) {
         id="apex-sidebar"
         className={`
           fixed top-0 left-0 z-50 h-screen w-72 max-w-[85vw] bg-[#fbf7f1] text-[#171411] flex flex-col justify-between border-r-[3px] border-black shadow-[5px_0_0_rgba(0,0,0,0.04)] transition-transform duration-200 ease-in-out
-          md:sticky md:top-0 md:z-30 md:h-screen md:self-start md:w-16 md:max-w-none md:hover:w-64 md:translate-x-0 md:p-2 md:flex
+          md:relative md:top-0 md:left-0 md:z-30 md:h-screen md:self-start md:w-16 md:max-w-none md:hover:w-64 md:translate-x-0 md:p-2 md:flex
           p-6 group/sidebar ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
         `}
       >
@@ -90,15 +90,12 @@ export default function Sidebar({ user }) {
           </div>
 
           <div className="bg-[#f4efe6] border-2 border-black p-2 text-center transition-all w-full flex flex-col items-center justify-center rounded-xl shadow-[3px_3px_0_#00000020]">
-            <div className="flex items-center justify-center gap-2 bg-[linear-gradient(135deg,#f3e5c6_0%,#e5d4a7_100%)] text-[#171411] h-9 w-9 md:group-hover/sidebar:w-full md:group-hover/sidebar:h-auto py-1 px-1.5 font-mono text-xs font-black uppercase rounded-md border-2 border-black shadow-[3px_3px_0_#000] max-md:w-full max-md:h-auto shrink-0">
-              <Flame className="w-4 h-4 fill-[#171411] shrink-0" />
-              <span className="md:hidden group-hover/sidebar:md:inline max-md:inline ml-0.5">
-                05 Days
-              </span>
-            </div>
-            <p className="font-mono text-[9px] font-bold text-[#726550] uppercase mt-1.5 tracking-[0.18em] md:hidden group-hover/sidebar:md:block max-md:block whitespace-nowrap">
-              Alex // Rank: Prince
-            </p>
+          
+            
+            <Flame className="w-4 h-4 fill-[#171411] shrink-0" />
+            
+            
+          
           </div>
 
           <nav className="flex flex-col gap-3 w-full">
